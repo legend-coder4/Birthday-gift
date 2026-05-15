@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday 🎂</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff6ec7,#ffb86c);
+      overflow:hidden;
+      text-align:center;
+      padding:20px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px);
+      border-radius:25px;
+      padding:35px 25px;
+      width:100%;
+      max-width:400px;
+      color:white;
+      box-shadow:0 8px 30px rgba(0,0,0,0.2);
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(-10px);}
+      100%{transform:translateY(0px);}
+    }
+
+    h1{
+      font-size:2.2rem;
+      margin-bottom:15px;
+    }
+
+    .cake{
+      font-size:70px;
+      margin:10px 0;
+      animation:bounce 1.5s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-12px);}
+    }
+
+    p{
+      font-size:1rem;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    button{
+      border:none;
+      outline:none;
+      background:white;
+      color:#ff4d88;
+      padding:12px 22px;
+      border-radius:30px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.08);
+      background:#ffe3ec;
+    }
+
+    .footer{
+      margin-top:18px;
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+
+    @media(max-width:480px){
+      h1{
+        font-size:1.8rem;
+      }
+
+      .cake{
+        font-size:55px;
+      }
+
+      p{
+        font-size:0.95rem;
+      }
+
+      .card{
+        padding:30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <p>
+      Wishing you a day filled with happiness, laughter,
+      love, and lots of cake 🎉<br><br>
+      May all your dreams come true and your smile
+      shine brighter every year ✨
+    </p>
+
+    <button onclick="startConfetti()">
+      Celebrate 🎊
+    </button>
+
+    <div class="footer">
+      Made with ❤️
+    </div>
+  </div>
+
+  <script>
+    // Auto Confetti on Load
+    window.onload = () => {
+      startConfetti();
+    };
+
+    function startConfetti() {
+
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+
+      // Extra burst
+      setTimeout(() => {
+        confetti({
+          particleCount: 100,
+          angle: 60,
+          spread: 80,
+          origin: { x: 0 }
+        });
+
+        confetti({
+          particleCount: 100,
+          angle: 120,
+          spread: 80,
+          origin: { x: 1 }
+        });
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
